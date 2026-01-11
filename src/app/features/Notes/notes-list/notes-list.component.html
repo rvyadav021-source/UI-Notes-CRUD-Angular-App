@@ -1,0 +1,38 @@
+<h1 class="app-title">List of Notes</h1>
+<div *ngIf="loading">Loading...</div>
+
+<div *ngIf="error" class="error">
+  {{ error }}
+</div>
+
+<main class="table-container" *ngIf="!loading && !error">
+    <button class = "add-button" mat-raised-button color="warn" (click)="onAdd()">Create</button>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Content</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        
+    <tbody>
+        <tr *ngFor="let note of notes">
+            <td>{{ note.id }}</td>
+        <td>{{ note.title }}</td>
+        <td>{{ note.content }}</td>
+        <td class="action-cell">
+      <button class="action-button" mat-raised-button color="warn" (click)="onEdit(note)">Edit</button>
+      <button class="action-button" mat-raised-button color="warn" (click)="onDelete(note.id)">Delete</button>
+    </td>
+    <!-- <td class="action-cell">
+        <button mat-raised-button color="warn" (click)="onDelete(note.id)">Delete</button>
+    </td> -->
+        </tr>
+    </tbody>
+  
+
+</table>
+
+</main>
